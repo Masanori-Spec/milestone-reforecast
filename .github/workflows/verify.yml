@@ -1,0 +1,35 @@
+name: MilestoneReforecast acceptance
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify external SHA-256 and each manifest member; reject synthetic tampering
+        run: |
+          python verify_bundle.py MilestoneReforecast-v0.1.0.zip SHA256SUMS --self-test --extract "${RUNNER_TEMP}/milestone-release"
+          cd "${RUNNER_TEMP}/milestone-release/MilestoneReforecast"
+          python tools/package.py --verify
+      - name: Backend, independent oracle, HTTP and syntax
+        working-directory: ${{ runner.temp }}/milestone-release/MilestoneReforecast
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
+          node --check web/app.js
+      - name: Set up official Playwright Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium acceptance
+        working-directory: ${{ runner.temp }}/milestone-release/MilestoneReforecast
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m tests.browser_e2e
