@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Verify external SHA-256 and each manifest member; reject synthetic tampering
         run: |
-          python verify_bundle.py MilestoneReforecast-v0.1.0.zip SHA256SUMS --self-test --extract "${RUNNER_TEMP}/milestone-release"
+          python verify_bundle.py MilestoneReforecast-v1.0.0.zip SHA256SUMS --self-test --extract "${RUNNER_TEMP}/milestone-release"
           cd "${RUNNER_TEMP}/milestone-release/MilestoneReforecast"
           python tools/package.py --verify
       - name: Backend, independent oracle, HTTP and syntax
