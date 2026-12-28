@@ -10,7 +10,7 @@ import stat
 import tempfile
 import zipfile
 
-ZIP_NAME = "MilestoneReforecast-v0.1.0.zip"
+ZIP_NAME = "MilestoneReforecast-v1.0.0.zip"
 ROOT = "MilestoneReforecast/"
 MANIFEST = ROOT + "MANIFEST.sha256"
 SHA_LINE = re.compile(r"([0-9a-f]{64})  ([A-Za-z0-9._/-]+)")
